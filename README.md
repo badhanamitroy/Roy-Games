@@ -1,27 +1,39 @@
-# Roy Games
+# Roy Games 🎮
 
-## Run
-`index.html` double-click করলেই চলবে।
+Welcome to **Roy Games** — a collection of fun, interactive games in one place!
 
-## Game add
-`games.js`-এর `GAMES` list-এ একটা block যোগ করো:
+Explore different categories, discover new games, and enjoy playing directly from your browser.
 
-```js
-{
-  id: "my-game", title: "My Game", category: "Multiplayer",
-  description: "A short description of the game.",
-  url: "https://my-game.example.com", thumb: "", icon: "🎮",
-  hosted: true, newTab: false
-}
-```
+## Play Games
 
-- `id` unique রাখো; `category` নতুন হলে sidebar-এ নিজে থেকেই যোগ হবে।
-- Live hosted game হলে `hosted: true` দাও; এর URL সরাসরি `url`-এ বসাও।
-- `thumb`-এ image path দিলে সেটি card cover হবে; না দিলে `icon` দেখাবে।
-- কোনো game iframe-এ না চললে `newTab: true` দাও।
-- নিজের game রাখতে `games/<name>/index.html` বানিয়ে সেটির path `url`-এ বসাও।
-- খসড়া game-এর `url` ফাঁকা রাখলে সেটি “Coming soon” হিসেবে দেখাবে।
+1. Open the Roy Games website.
+2. Browse the available games by category.
+3. Select a game to start playing.
+4. Enjoy!
 
-## Deploy (free)
-- Vercel: GitHub-এ push করে import করো (Framework: Other, build command ফাঁকা)।
-- অথবা GitHub Pages: Settings > Pages > Deploy from branch।
+Some games may open directly on the website, while others may open in a new browser tab.
+
+## Game Collection
+
+Our collection includes different types of games, with more titles coming soon.
+
+Stay tuned for new additions and updates!
+
+## Hosting & Availability
+
+Roy Games is designed to be accessible through a web browser.
+
+The platform can be hosted using free services such as:
+
+- **Vercel**
+- **GitHub Pages**
+
+## Coming Soon
+
+We're working to expand the collection with more exciting games and experiences.
+
+**Have fun playing!**
+
+---
+
+© Roy Games. All rights reserved.
