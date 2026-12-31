@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="Roy Games — খেলো, মজা করো, আবার খেলো। Roy-এর তৈরি সব গেম এক জায়গায়।">
+<title>Roy Games — Play something fun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#101114;
+  --surface:#18191e;
+  --surface-raised:#202127;
+  --line:#303137;
+  --text:#f6f5f1;
+  --muted:#9b9ca5;
+  --gold:#ffc928;
+  --orange:#ff8f24;
+  --green:#b8f36b;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+a{color:inherit}
+button,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;min-height:76px;padding:10px clamp(16px,4vw,56px);background:#101114ed;border-bottom:1px solid #ffffff12;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none}
+.brand img{width:58px;height:48px;object-fit:contain}
+.brand-name{font:800 20px/1 Outfit,sans-serif;letter-spacing:-.6px}
+.brand-name span{color:var(--gold)}
+.search-wrap{position:relative;width:min(470px,48vw);margin-inline:auto}
+.search-wrap:before{content:"⌕";position:absolute;left:16px;top:7px;color:var(--muted);font-size:25px;line-height:1;transform:rotate(-20deg)}
+#search{width:100%;height:44px;padding:0 16px 0 44px;border:1px solid #ffffff12;border-radius:13px;background:var(--surface);color:var(--text)}
+#search::placeholder{color:#85868e}
+.top-note{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;white-space:nowrap}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #b8f36b88}
+.layout{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;width:min(1600px,100%);margin:0 auto;padding:20px clamp(16px,3vw,44px) 48px}
+.sidebar{position:sticky;top:96px;align-self:start}
+.nav-label{display:none}
+#cats{display:grid;gap:5px}
+.category{display:flex;align-items:center;justify-content:center;gap:12px;width:46px;height:46px;padding:8px;border:0;border-radius:12px;background:transparent;color:#b7b8c0;text-align:left;cursor:pointer;transition:background .16s,color .16s}
+.category:hover{background:#ffffff0b;color:var(--text)}
+.category[aria-pressed=true]{background:#ffc92818;color:var(--gold);font-weight:700}
+.category-icon{width:22px;text-align:center;font-size:17px}
+.category>span:last-child{display:none}
+.side-card{display:none}
+.side-card strong{display:block;font:700 16px Outfit,sans-serif}
+.side-card p{margin:8px 0 0;color:var(--muted);font-size:13px}
+main{min-width:0}
+.category-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:0 0 16px}
+.category-shortcut{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:65px;padding:11px 14px;border:1px solid #ffffff12;border-radius:12px;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:filter .15s,transform .15s}
+.category-shortcut:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.category-shortcut span:first-child{font-weight:800;font-size:13px}
+.category-shortcut span:last-child{font-size:24px}
+.category-shortcut[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:1px}
+.category-shortcut:nth-child(1){background:linear-gradient(120deg,#203d35,#18302c)}
+.category-shortcut:nth-child(2){background:linear-gradient(120deg,#45263e,#2e1e34)}
+.category-shortcut:nth-child(3){background:linear-gradient(120deg,#483720,#30261b)}
+.category-shortcut:nth-child(4){background:linear-gradient(120deg,#233d55,#1c293e)}
+.category-shortcut:nth-child(5){background:linear-gradient(120deg,#3d3420,#302719)}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:74px;overflow:hidden;padding:12px 22px;border:1px solid #876dff55;border-radius:12px;background:linear-gradient(110deg,#684df5,#7952ff 55%,#5745e5)}
+.hero:after{position:absolute;right:25%;bottom:-140px;width:360px;height:260px;border-radius:50%;background:#ffb62015;filter:blur(60px);content:""}
+.hero-copy{position:relative;z-index:1;max-width:600px}
+.eyebrow{display:none}
+h1,h2,h3,p{margin-top:0}
+.hero h1{max-width:570px;margin:0;font:800 16px/1.2 Outfit,sans-serif;letter-spacing:0}
+.hero h1 span{color:#d5ff68}
+.hero-copy>p:not(.eyebrow){display:block;margin:5px 0 0;color:#e0d4ff;font-size:12px}
+.hero-copy>p>a{color:#fff;font-weight:700;text-underline-offset:2px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 15px;border:1px solid transparent;border-radius:10px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.button:hover{transform:translateY(-2px)}
+.button-primary{background:var(--gold);color:#1a1710}
+.button-primary:hover{background:#ffda59}
+.button-quiet{border-color:#ffffff24;background:#ffffff08;color:var(--text)}
+.button-quiet:hover{background:#ffffff14}
+.hero-art{position:relative;z-index:1;display:grid;place-items:center;width:min(31%,300px);min-width:180px;aspect-ratio:1;margin-right:2%;border:1px solid #ffca2830;border-radius:50%;background:radial-gradient(circle,#ffbf3827 0%,#ffbf380b 57%,transparent 70%)}
+.hero-art img{width:116%;height:116%;object-fit:contain;filter:drop-shadow(0 10px 26px #0009)}
+.hero-stats{display:none}
+.hero-stats span{display:flex;align-items:center;gap:7px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 16px}
+.section-head h2{margin:0;font:700 25px Outfit,sans-serif;letter-spacing:-.5px}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.section-count{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:18px}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:2px 1px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#44454c transparent}
+.rail .tile{flex:0 0 clamp(190px,22vw,265px);scroll-snap-align:start}
+.game-row{margin-bottom:26px}
+.game-row .section-head{margin-top:27px}
+.tile{min-width:0;overflow:hidden;border:1px solid #ffffff10;border-radius:17px;background:var(--surface);color:var(--text);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+a.tile:hover{transform:translateY(-5px);border-color:#ffc92866;box-shadow:0 14px 32px #0005}
+.artwork{position:relative;display:grid;place-items:center;aspect-ratio:1.52;overflow:hidden;background:radial-gradient(circle at 70% 22%,hsl(var(--hue) 85% 66% / .95),transparent 28%),linear-gradient(140deg,hsl(var(--hue) 70% 37%),hsl(calc(var(--hue) + 60) 65% 18%))}
+.artwork:before,.artwork:after{position:absolute;border:1px solid #ffffff25;border-radius:50%;content:""}
+.artwork:before{width:190px;height:190px;transform:translate(65px,38px)}
+.artwork:after{width:125px;height:125px;transform:translate(-100px,-55px)}
+.game-emoji{position:relative;z-index:1;font-size:clamp(64px,8vw,92px);filter:drop-shadow(0 12px 10px #0006);transition:transform .2s}
+a.tile:hover .game-emoji{transform:scale(1.12) rotate(-4deg)}
+.game-art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.game-status{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #ffffff20;border-radius:99px;background:#111a;color:#f3f3f3;font-size:10px;font-weight:800;letter-spacing:.65px}
+.game-status .live-dot{width:6px;height:6px}
+.tile-content{padding:14px 15px 15px}
+.tile-category{margin-bottom:5px;color:#aaaab2;font-size:11px;font-weight:700;letter-spacing:.65px;text-transform:uppercase}
+.tile-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tile-title{overflow:hidden;margin:0;font:700 19px Outfit,sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.tile-play{display:grid;flex:none;width:34px;height:34px;place-items:center;border-radius:50%;background:var(--gold);color:#17140d;font-size:14px}
+.tile-description{display:-webkit-box;overflow:hidden;min-height:40px;margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.5;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.soon{filter:saturate(.55)}
+.soon .tile-play{background:#45464d;color:#aaa}
+.empty{padding:36px 12px;color:var(--muted);text-align:center}
+#player{margin-bottom:30px}
+.player-top{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.player-top h2{margin:0 auto 0 0;font:700 24px Outfit,sans-serif}
+.player-top .button{min-height:40px;padding:0 13px;font-size:13px}
+.frame{width:min(100%,960px);aspect-ratio:4/3;margin-inline:auto;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#050505}
+iframe{display:block;width:100%;height:100%;border:0}
+.player-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;align-items:start;gap:20px}
+.player-layout .frame{width:100%}
+.play-next{position:sticky;top:95px}
+.play-next h3{margin:0 0 12px;font:700 18px Outfit,sans-serif}
+.play-next .rail{display:grid;overflow:visible;padding:0}
+.play-next .rail .tile{width:100%;flex:auto}
+.play-next .tile-content{padding:9px 11px}
+.play-next .tile-description{display:none}
+.play-next .artwork{aspect-ratio:1.75}
+.player-description{margin:12px 2px 0;color:var(--muted);font-size:13px}
+.developer-credit{margin:5px 2px 0;color:var(--muted);font-size:12px}
+.developer-credit a{color:var(--text);font-weight:700;text-underline-offset:3px}
+#recentBox{margin:0 0 30px}
+#recentBox h2{font:700 21px Outfit,sans-serif}
+#recent .tile{max-width:320px}
+.coming-card{padding:18px;border:1px dashed #ffffff24;border-radius:16px;color:var(--muted);font-size:13px}
+footer{padding:24px 16px;border-top:1px solid #ffffff10;color:#81828b;text-align:center;font-size:12px}
+footer span{color:#c2c2c6}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr;gap:12px;padding-top:14px}
+  .sidebar{position:static}
+  #cats{display:none}
+  .side-card{display:none}
+  .player-layout{grid-template-columns:minmax(0,1fr)}
+  .play-next{position:static}
+  .play-next .rail{display:flex;overflow-x:auto}
+  .play-next .rail .tile{flex:0 0 210px}
+}
+@media(max-width:560px){
+  .topbar{min-height:66px;gap:12px;padding:8px 14px}
+  .brand{gap:6px}
+  .brand img{width:43px;height:40px}
+  .brand-name{font-size:17px}
+  .top-note{display:none}
+  .search-wrap{width:auto;flex:1}
+  #search{height:40px;padding-left:38px;font-size:13px}
+  .search-wrap:before{left:13px;top:6px}
+  .layout{padding:16px 14px 34px}
+  .hero{min-height:66px;padding:10px 12px}
+  .hero h1{max-width:170px;font-size:14px}
+  .hero-actions{gap:6px}
+  .hero-actions .button{min-height:36px;padding-inline:10px;font-size:11px}
+  .category-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .category-shortcut{min-height:49px;padding:8px 10px}
+  .category-shortcut span:first-child{font-size:11px}
+  .category-shortcut span:last-child{font-size:19px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .tile-content{padding:11px}
+  .tile-title{font-size:16px}
+  .tile-description{min-height:38px;font-size:12px}
+  .tile-play{width:30px;height:30px}
+  .game-status{top:8px;left:8px;padding:4px 7px;font-size:9px}
+  .artwork{aspect-ratio:1.45}
+  .player-top{flex-wrap:wrap}
+  .player-top h2{width:100%;margin-bottom:2px}
+  .player-top .button{flex:1}
+}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.artwork{aspect-ratio:1.65}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Roy Games home">
+    <img src="Roy%20Games%20Logo.png" alt="">
+    <span class="brand-name">ROY<span>GAMES</span></span>
+  </a>
+  <label class="search-wrap">
+    <input id="search" type="search" placeholder="Search games..." aria-label="Search games">
+  </label>
+  <div class="top-note"><span class="live-dot" aria-hidden="true"></span><span id="liveCount">Games are live</span></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <p class="nav-label">Discover</p>
+    <nav id="cats" aria-label="Game categories"></nav>
+    <div class="side-card">
+      <strong>Made by Roy ✦</strong>
+      <p>নিজের বানানো গেমগুলো, এক জায়গায়। নতুন গেম আসছে!</p>
+    </div>
+  </aside>
+  <main>
+    <div id="homeContent">
+      <nav class="category-strip" id="categoryStrip" aria-label="Quick game categories"></nav>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> YOUR NEXT GAME IS HERE</p>
+          <h1>Roy Games — <span>Built for fun!</span></h1>
+          <p>Developed by <a href="https://www.facebook.com/BadhanAmitRoy.25/" target="_blank" rel="noopener noreferrer">Badhan Roy</a></p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" id="heroPlay" href="#play/desk-duel">▶ &nbsp;Play a game</a>
+        </div>
+      </section>
+      <section id="recentBox" hidden><div class="section-head"><div><h2>Recently played</h2></div></div><div class="rail" id="recent"></div></section>
+      <section id="discovery">
+        <section id="topSection" class="game-row">
+          <div class="section-head"><div><h2>Featured games</h2></div><span class="section-count" id="topCount"></span></div>
+          <div class="rail" id="topGames"></div>
+        </section>
+        <div id="categoryRows"></div>
+      </section>
+      <section id="games" hidden>
+        <div class="section-head">
+          <div><h2 id="heading">All games</h2><p>Pick a game and jump right in.</p></div>
+          <span class="section-count" id="resultCount"></span>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>No games found. Try another search.</p>
+      </section>
+    </div>
+    <div id="player" hidden>
+      <div class="player-top">
+        <h2 id="ptitle"></h2>
+        <a class="button button-quiet" href="#">← All games</a>
+        <a class="button button-primary" id="popout" target="_blank" rel="noopener">Open game ↗</a>
+        <button class="button button-quiet" id="full" type="button">⛶ Fullscreen</button>
+      </div>
+      <div class="player-layout">
+        <div>
+          <div class="frame" id="frame"></div>
+          <p class="player-description" id="pdesc"></p>
+          <p class="developer-credit">Developed by <a href="https://www.facebook.com/BadhanAmitRoy.25/" target="_blank" rel="noopener noreferrer">Badhan Roy</a></p>
+        </div>
+        <aside class="play-next">
+          <h3>Play next</h3>
+          <div class="rail" id="playNext"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+<footer><span>© <span id="year"></span> Roy Games</span> &nbsp;·&nbsp; Developed by <a href="https://www.facebook.com/BadhanAmitRoy.25/" target="_blank" rel="noopener noreferrer">Badhan Roy</a>.</footer>
+<script src="games.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let category = "All";
+
+function getRecent(){ try { return JSON.parse(localStorage.getItem("rg-recent")) || []; } catch { return []; } }
+function addRecent(id){ try { localStorage.setItem("rg-recent", JSON.stringify([id, ...getRecent().filter(x => x !== id)].slice(0, 6))); } catch {} }
+function el(tag, props = {}){ return Object.assign(document.createElement(tag), props); }
+
+function tile(g){
+  const a = el(g.url ? "a" : "div", { className: "tile" });
+  if (g.url) {
+    a.href = g.newTab ? g.url : "#play/" + g.id;
+    if (g.newTab) { a.target = "_blank"; a.rel = "noopener"; a.onclick = () => addRecent(g.id); }
+  } else { a.classList.add("soon"); }
+  const hue = [...g.id].reduce((n, c) => n + c.charCodeAt(0) * 7, 0) % 360;
+  a.style.setProperty("--hue", hue);
+  const art = el("div", { className: "artwork" });
+  if (g.thumb) art.append(el("img", { className: "game-art-img", src: g.thumb, alt: "", loading: "lazy" }));
+  else art.append(el("span", { className: "game-emoji", textContent: g.icon || "🎮", "aria-hidden": "true" }));
+  const status = el("span", { className: "game-status" });
+  if (g.hosted) status.append(el("span", { className: "live-dot", "aria-hidden": "true" }), document.createTextNode("LIVE"));
+  else status.textContent = g.url ? "ROY ORIGINAL" : "COMING SOON";
+  art.append(status);
+  const content = el("div", { className: "tile-content" });
+  content.append(el("div", { className: "tile-category", textContent: g.category }));
+  const title = el("div", { className: "tile-title-row" });
+  title.append(el("h3", { className: "tile-title", textContent: g.title }));
+  title.append(el("span", { className: "tile-play", textContent: g.url ? "▶" : "↗", "aria-hidden": "true" }));
+  content.append(title, el("p", { className: "tile-description", textContent: g.description }));
+  a.append(art, content);
+  return a;
+}
+
+function renderGrid(){
+  const q = $("search").value.trim().toLowerCase();
+  const list = GAMES.filter(g => (category === "All" || g.category === category) &&
+    (g.title + " " + g.description + " " + g.category).toLowerCase().includes(q));
+  $("heading").textContent = category === "All" ? "All games" : category;
+  $("resultCount").textContent = `${list.length} ${list.length === 1 ? "game" : "games"}`;
+  $("grid").replaceChildren(...list.map(tile));
+  $("empty").hidden = list.length > 0;
+  const browsing = !!q || category !== "All";
+  $("games").hidden = !browsing;
+  $("discovery").hidden = browsing;
+  const topGames = GAMES.filter(g => g.url).sort((a, b) => Number(b.hosted) - Number(a.hosted));
+  $("topGames").replaceChildren(...topGames.map(tile));
+  $("topCount").textContent = `${topGames.length} games`;
+  const rows = [...new Set(GAMES.map(g => g.category))].map(c => {
+    const games = GAMES.filter(g => g.category === c && g.url);
+    if (!games.length) return null;
+    const section = el("section", { className: "game-row" });
+    const head = el("div", { className: "section-head" });
+    head.append(el("div", { className: "row-title" }), el("span", { className: "section-count", textContent: `${games.length} ${games.length === 1 ? "game" : "games"}` }));
+    head.firstChild.append(el("h2", { textContent: `${c} Games` }));
+    const rail = el("div", { className: "rail" });
+    rail.replaceChildren(...games.map(tile));
+    section.append(head, rail);
+    return section;
+  }).filter(Boolean);
+  $("categoryRows").replaceChildren(...rows);
+  const recent = getRecent().map(id => GAMES.find(g => g.id === id)).filter(g => g && g.url);
+  $("recent").replaceChildren(...recent.map(tile));
+  $("recentBox").hidden = !recent.length || browsing || !$("player").hidden;
+}
+
+function route(){
+  const g = GAMES.find(game => location.hash === "#play/" + game.id && game.url);
+  $("player").hidden = !g;
+  $("homeContent").hidden = !!g;
+  $("frame").replaceChildren();
+  if (g) {
+    const frame = el("iframe", { src: g.url, title: g.title, allow: "fullscreen; gamepad; autoplay" });
+    $("frame").append(frame);
+    $("ptitle").textContent = g.title;
+    $("pdesc").textContent = g.description + " If the game does not load here, open it in a new tab.";
+    $("popout").href = g.url;
+    addRecent(g.id);
+    const nextGames = GAMES.filter(game => game.url && game.id !== g.id);
+    $("playNext").replaceChildren(...nextGames.map(tile));
+    scrollTo(0, 0);
+  }
+  document.title = g ? g.title + " | Roy Games" : "Roy Games — Play something fun";
+  renderGrid();
+}
+
+const categoryIcons = { All: "⌂", Arcade: "🕹️", Multiplayer: "👥", Sports: "🏏", Party: "🎉" };
+["All", ...new Set(GAMES.map(g => g.category))].forEach(c => {
+  const b = el("button", { className: "category" });
+  b.append(el("span", { className: "category-icon", textContent: categoryIcons[c] || "🎮", "aria-hidden": "true" }),
+    el("span", { textContent: c }));
+  b.setAttribute("aria-pressed", c === "All");
+  b.setAttribute("aria-label", c);
+  b.title = c;
+  b.onclick = () => {
+    setCategory(c);
+  };
+  $("cats").append(b);
+});
+
+function setCategory(c){
+  category = c;
+  [...$("cats").children].forEach(x => x.setAttribute("aria-pressed", x.getAttribute("aria-label") === c));
+  [...$("categoryStrip").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.category === c));
+  if (location.hash) location.hash = ""; else renderGrid();
+}
+
+const shortcutIcons = { All: "🎮", Multiplayer: "🫶", Sports: "🏏", Party: "🎉", Arcade: "🕹️" };
+["All", ...new Set(GAMES.map(g => g.category))].forEach(c => {
+  const b = el("button", { className: "category-shortcut" });
+  b.dataset.category = c;
+  b.setAttribute("aria-pressed", c === "All");
+  b.append(el("span", { textContent: c === "All" ? "All games" : c === "Multiplayer" ? "With friends" : c }),
+    el("span", { textContent: shortcutIcons[c] || "🎮", "aria-hidden": "true" }));
+  b.onclick = () => setCategory(c);
+  $("categoryStrip").append(b);
+});
+
+$("search").oninput = () => { if (location.hash) location.hash = ""; else renderGrid(); };
+$("full").onclick = () => $("frame").firstChild?.requestFullscreen?.();
+$("year").textContent = new Date().getFullYear();
+$("liveCount").textContent = `${GAMES.filter(g => g.hosted).length} games live now`;
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

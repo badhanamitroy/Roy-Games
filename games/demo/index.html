@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot Tap</title>
+<style>body{margin:0;height:100vh;overflow:hidden;background:#10142b;color:#fff;font:18px system-ui}#hud{padding:12px}button{position:absolute;border:0;cursor:pointer;background:#ff8a3d}#dot{width:56px;height:56px;border-radius:50%}#start{left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 28px;border-radius:99px;font:inherit}</style>
+<div id="hud">Score: 0 | Time: 20</div>
+<button id="start">Start</button><button id="dot" hidden aria-label="dot"></button>
+<script>
+const $=id=>document.getElementById(id);let score=0,time=20;
+const show=()=>$("hud").textContent=`Score: ${score} | Time: ${time}`;
+const move=()=>{$("dot").style.left=Math.random()*(innerWidth-56)+"px";$("dot").style.top=50+Math.random()*(innerHeight-110)+"px"};
+$("dot").onpointerdown=()=>{score++;show();move()};
+$("start").onclick=()=>{score=0;time=20;show();move();$("start").hidden=true;$("dot").hidden=false;
+const t=setInterval(()=>{time--;show();if(!time){clearInterval(t);$("dot").hidden=true;$("start").textContent="আবার খেলো";$("start").hidden=false}},1000)};
+</script>
